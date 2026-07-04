@@ -43,39 +43,18 @@ export function AnimatedHeading({ text }: { text?: string }) {
           <h1
             key={idx}
             aria-hidden={!active}
-            className={`absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-balance text-center text-[28px] font-bold leading-[1.1] tracking-tight text-transparent transition-all duration-[1200ms] ease-out dark:from-white dark:via-amber-300 dark:to-white sm:text-4xl md:text-6xl ${
+            className={`absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-balance text-center text-[28px] font-bold leading-[1.1] tracking-tight text-transparent transition-all duration-700 ease-out dark:from-white dark:via-amber-300 dark:to-white sm:text-4xl md:text-6xl ${
               active
                 ? 'translate-y-0 scale-100 opacity-100 blur-0 animate-gradient-x'
                 : prev
-                  ? '-translate-y-4 scale-95 opacity-0 blur-md'
-                  : 'translate-y-6 scale-95 opacity-0 blur-md'
+                  ? '-translate-y-4 scale-95 opacity-0 blur-sm'
+                  : 'translate-y-6 scale-95 opacity-0 blur-sm'
             }`}
           >
-            {s.split(' ').map((w, wi) => (
-              <span
-                key={wi}
-                className={active ? 'inline-block' : 'inline-block'}
-                style={
-                  active
-                    ? {
-                        animation: 'saas-hero-word 600ms ease-out backwards',
-                        animationDelay: `${60 * wi}ms`,
-                      }
-                    : undefined
-                }
-              >
-                {w}&nbsp;
-              </span>
-            ))}
+            {s}
           </h1>
         )
       })}
-      <style>{`
-        @keyframes saas-hero-word {
-          0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-          100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
-      `}</style>
     </div>
   )
 }

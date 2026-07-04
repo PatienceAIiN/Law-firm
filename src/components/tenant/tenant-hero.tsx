@@ -37,18 +37,7 @@ export function TenantHero({
         className="mt-6 bg-gradient-to-r from-primary via-accent to-primary bg-[length:200%_auto] bg-clip-text text-balance text-center text-[34px] font-bold italic leading-[1.05] tracking-tight text-transparent animate-gradient-x dark:from-white dark:via-amber-300 dark:to-white sm:text-5xl md:text-6xl"
         style={{ fontFamily: 'Helvetica, Arial, sans-serif' }}
       >
-        {firmFullName.split(' ').map((word, wi) => (
-          <span
-            key={wi}
-            className="inline-block"
-            style={{
-              animation: 'tenant-hero-word 700ms ease-out backwards',
-              animationDelay: `${80 * wi}ms`,
-            }}
-          >
-            {word}&nbsp;
-          </span>
-        ))}
+        {firmFullName}
       </h1>
 
       {/* Rotating tagline */}
@@ -69,13 +58,6 @@ export function TenantHero({
           )
         })}
       </div>
-
-      <style jsx>{`
-        @keyframes tenant-hero-word {
-          0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
-          100% { opacity: 1; transform: translateY(0); filter: blur(0); }
-        }
-      `}</style>
     </>
   )
 }
