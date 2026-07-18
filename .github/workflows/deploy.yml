@@ -1,0 +1,36 @@
+name: Deploy to VM
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-lawfirm
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --legacy-peer-deps --no-audit --no-fund
+      - run: npx prisma generate
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: SSH setup
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/k && chmod 600 ~/.ssh/k
+          ssh-keyscan -H ${{ secrets.VM_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+      - name: Deploy standalone bundle
+        env:
+          H: ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }}
+          D: /home/harsh/products/Law-firm/.next/standalone
+        run: |
+          rsync -az -e "ssh -i ~/.ssh/k" .next/standalone/ "$H:$D/"
+          rsync -az -e "ssh -i ~/.ssh/k" .next/static/  "$H:$D/.next/static/"
+          rsync -az -e "ssh -i ~/.ssh/k" public/        "$H:$D/public/"
+          rsync -az -e "ssh -i ~/.ssh/k" node_modules/.prisma/client/ "$H:$D/node_modules/.prisma/client/"
+          ssh -i ~/.ssh/k "$H" "sudo systemctl restart lawfirm"
